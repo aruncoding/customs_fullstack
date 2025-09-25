@@ -1,0 +1,78 @@
+.main-content {
+  display: flex;
+}
+
+.content-area {
+  margin-left: 250px;
+  padding: 20px;
+  width: 100%;
+
+  .cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+
+    .card {
+      flex: 1;
+      padding: 20px;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+
+      &.red { background-color: #e74c3c; }
+      &.green { background-color: #27ae60; }
+      &.blue { background-color: #2980b9; }
+      &.yellow { background-color: #f1c40f; }
+    }
+  }
+
+  .chart-section {
+    display: flex;
+    gap: 30px;
+
+    .chart {
+      flex: 1;
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+  }
+}
+
+
+
+.router{
+    // width: 94% ;
+    padding: 10px;
+    // width: 80%;
+    margin: 0 auto;
+}
+// .m-card{
+// padding: 16px;
+// }
+// .router-page{
+//     overflow: auto;
+// }
+
+
+.navShort{
+  max-width: 5% !important;
+  transition: all 0.5s ease-in-out;
+}
+
+.navFull {
+  max-width: 12.4% !important;
+  transition: all 0.5s ease-in-out;
+}
+
+
+.right_side_data_aftersync {
+    // width: calc(100% - 55px);
+    width: 96%;
+    float: right;
+    position: relative;
+    height: 100%;
+    transition: 2s ease all;
+}

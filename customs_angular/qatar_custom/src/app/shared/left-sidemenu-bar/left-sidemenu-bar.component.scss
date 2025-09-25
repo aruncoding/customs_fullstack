@@ -1,0 +1,144 @@
+.sidebar {
+  width: 240px;
+  top:0px;
+  position: fixed;
+  background-color: #fff;
+  height: 100vh;
+  color: #333;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 20px 10px;
+  overflow-y: auto;
+  border-top-right-radius: 15px;
+  margin-bottom: 0%;
+  z-index: 1;
+
+.logo {
+    text-align: center;
+    margin-bottom: 20px;
+
+    img {
+      width: 85px;
+    }
+  }
+
+  .sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 5px;
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        justify-content:flex-start;
+        cursor: pointer;
+        padding: 10px 15px;
+        border-radius: 6px;
+        color: #000;
+        transition: background-color 0.3s ease;
+
+        i:first-child {
+          margin-right: 10px;
+          min-width: 20px;
+          text-align: center;
+        }
+
+        &:hover {
+          background-color: #d0d0f5;
+        }
+
+        &.active {
+          background: linear-gradient(to right, #5c6bc0, purple);
+          color: white;
+          font-weight: 600;
+        }
+      }
+
+      .submenu {
+        padding-left: 20px;
+        margin-top: 5px;
+
+        .submenu-item {
+          display: flex;
+          justify-content: space-between;
+          cursor: pointer;
+          padding: 8px 10px;
+          border-radius: 4px;
+          transition: background-color 0.3s ease;
+          color: #555;
+
+          &:hover {
+            background-color: #e0e0ff;
+          }
+
+          &.active {
+            color: #2a2a2a;
+            font-weight: 600;
+          }
+        }
+
+        .submenu-link {
+          display: block;
+          padding: 8px 10px 8px 30px;
+          color: #555;
+          text-decoration: none;
+          border-radius: 4px;
+          transition: background-color 0.3s ease;
+
+          &:hover,
+          &.active {
+            background-color: #9292ef;
+            color: white;
+            font-weight: 600;
+          }
+        }
+
+        .sub-submenu {
+          padding-left: 15px;
+          margin-top: 4px;
+
+          li {
+            a {
+              color: #666;
+              text-decoration: none;
+              display: block;
+              padding: 6px 10px;
+              border-radius: 4px;
+              transition: background-color 0.3s ease;
+
+              &:hover,
+              &.active {
+                background-color: #9292ef;
+                color: white;
+                font-weight: 600;
+              }
+            }
+          }
+        }
+      }
+
+      .direct-link {
+        display: block;
+        padding: 10px 15px;
+        color: #555;
+        text-decoration: none;
+        border-radius: 6px;
+
+        &:hover,
+        &.active {
+          background-color: #9292ef;
+          color: white;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
+
+
+.submenu .submenu-item {
+  display: block;
+  padding-left: 30px; // thoda indent for clarity
+}

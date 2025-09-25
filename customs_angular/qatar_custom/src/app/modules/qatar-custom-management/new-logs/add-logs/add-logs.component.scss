@@ -1,0 +1,149 @@
+.form-container {
+  width: 100%;
+  margin: 20px auto;
+}
+
+.user-details-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+}
+
+.form-row .form-field {
+  display: flex;
+  flex-direction: column;
+  width: 32%;
+}
+
+label {
+  font-weight: 474;
+  margin-bottom: 5px;
+}
+
+input,
+select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #0378d5db;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 6px;
+  width: auto;
+  min-width: 100px;
+}
+
+button[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background-color: #0378d5db;
+  color: white;
+}
+
+/* 👆 Changes end */
+
+.error-message {
+  color: red;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .form-row .form-field {
+    width: 100%;
+    /* Stack all fields in one column on smaller screens */
+  }
+
+  /* mobile me buttons full width karne ho to */
+  .form-actions {
+    justify-content: center;
+    /* ya left/right change kar sakte ho */
+  }
+
+  button {
+    width: 100%;
+    /* agar chaho to mobile par full width */
+  }
+}
+
+/* Container for scrolling items */
+.items-container {
+  // max-height: 250px;
+  // overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  background: #fafafa;
+}
+
+/* Each item card */
+.item-card {
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+.add-btn {
+  background: #007bff;
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.remove-btn {
+  background: #dc3545;
+  color: #fff;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #0056b3;
+}
+
+.remove-btn:hover {
+  background: #b02a37;
+}
+
+.item-actions {
+  text-align: right;
+  margin-top: 8px;
+}
+
+.big-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}

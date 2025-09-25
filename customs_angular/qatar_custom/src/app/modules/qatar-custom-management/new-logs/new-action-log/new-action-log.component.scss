@@ -1,0 +1,29 @@
+
+.actBtns{
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.openButtonLe {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 3px !important;
+}
+
+.openButtonLe i {
+    background: #016db6;
+    color: #fff;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: color 0.2s ease;
+    width: 26px;
+    height: 24.5px;
+}
+
+.openButtonLe:hover i {
+    background: #198d02;
+    font-size: 14px;
+}

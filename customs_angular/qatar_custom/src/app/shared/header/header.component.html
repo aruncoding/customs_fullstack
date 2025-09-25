@@ -1,0 +1,35 @@
+<!-- <p>header works!</p> -->
+
+<header class="crm-header">
+  <div class="left-section">
+    <div class="greeting">
+      <div class="welcome-text">
+       <!-- Qatar Customs, {{ userDetails?.name ? (userDetails.firstName.charAt(0).toUpperCase() + userDetails.lastName.slice(1).toLowerCase()) : 'Admin'}} -->
+        {{userDetails ?.firstName}} {{userDetails ?.lastName}}, {{userDetails ?.role?.role}}
+      </div>
+     <div class="current-time">
+         {{ currentDate | date:'dd MMMM, yyyy, hh:mm a':'Asia/Qatar' }}
+     </div>
+    </div>
+  </div>
+
+ <div class="right-section">
+  <div class="profile-container">
+    <img class="profile-img" [src]="user?.profileImage || defaultProfile" alt="Profile Photo" />
+    <div class="profile-info">
+      <div>{{userDetails ?.firstName}} {{userDetails ?.lastName}}</div>
+      <div class="rating">
+        <span *ngFor="let star of stars">&#9733;</span>
+      </div>
+    </div>
+
+    <div class="logout-dropdown">
+      <i class="fas fa-sign-out-alt"></i>
+      <span (click)="logout()">Logout</span>
+    </div>
+  </div>
+</div>
+
+</header>
+
+

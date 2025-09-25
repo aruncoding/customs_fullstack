@@ -1,0 +1,59 @@
+
+<div class="sidebar">
+  <div class="logo">
+    <img src="/assets/qatar-logo1.png" alt="QC Logo" />
+  </div>
+
+  <ul class="sidebar-menu">
+    <li *ngFor="let item of filteredMenuList">
+      <!-- If item has children -->
+      <div
+        class="menu-item"
+        (click)="item.children ? toggleMenu(item) : null"
+        [routerLink]="!item.children && item.route ? item.route : null"
+        routerLinkActive="active"
+        [ngClass]="{ clickable: !item.children }"
+      >
+        <i [class]="item.icon"></i>
+        <span>{{ item.name }}</span>
+        <i
+          class="fa"
+          *ngIf="item.children"
+          [class.fa-chevron-down]="isOpen(item)"
+          [class.fa-chevron-right]="!isOpen(item)"
+        ></i>
+      </div>
+
+      <!-- First-level submenu -->
+      <ul class="submenu" *ngIf="item.children && isOpen(item)">
+        <li *ngFor="let child of item.children">
+          <div
+            class="submenu-item"
+            (click)="child.children ? toggleSubMenu(child, $event) : null"
+            [routerLink]="!child.children && child.route ? child.route : null"
+            routerLinkActive="active"
+            [ngClass]="{ clickable: !child.children }"
+          >
+            {{ child.name }}
+            <i
+              class="fa"
+              *ngIf="child.children"
+              [class.fa-chevron-down]="isSubOpen(child)"
+              [class.fa-chevron-right]="!isSubOpen(child)"
+            ></i>
+          </div>
+
+          <!-- Second-level submenu -->
+          <ul class="sub-submenu" *ngIf="child.children && isSubOpen(child)">
+            <li *ngFor="let subchild of child.children">
+              <a [routerLink]="subchild.route" routerLinkActive="active">
+                {{ subchild.name }}
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+

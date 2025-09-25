@@ -1,0 +1,12 @@
+<!-- <p>qatar-custom-management works!</p> -->
+  <app-header></app-header>
+<div class="main-content">
+  <app-left-sidemenu-bar></app-left-sidemenu-bar>
+      <div [ngClass]="['router-page', navViewMode ? ' right_side_data_aftersync' : 'right_side_data', clicked ? 'router' : '']">
+        <div class="padding_right_admin">
+            <div class="content_right">
+                <router-outlet></router-outlet>
+            </div>
+        </div>
+    </div>
+</div>

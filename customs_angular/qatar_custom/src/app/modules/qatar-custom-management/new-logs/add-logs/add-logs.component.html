@@ -1,0 +1,249 @@
+<div class="heading_top">
+  <div class="page-title">
+    <h1>Logs Details</h1>
+  </div>
+  <div class="form-actions" *ngIf="Approved_DeclinedButton_show">
+    <button type="submit" style="background-color: #009a00ba;" (click)="approvedsubmit('Approved')">Approved</button>
+    <button type="button" class="cancel-btn" style="background-color: #c6131b;"
+      (click)="approved_declined('Declined')">Declined</button>
+  </div>
+</div>
+
+
+<div class="form-container" style="height: auto;">
+  <form [formGroup]="userDetailsForm" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+      <div class="form-field">
+        <label for="id">User Id *</label>
+        <select id="id" formControlName="id" (change)="singleuserdetails($event)">
+          <option value="" disabled selected>Select User Id</option>
+          <option *ngFor="let value of Userdetails " [value]="value.id">{{ value.id }}</option>
+        </select>
+        <div class="error-message" *ngIf="f['id'].touched && f['id'].invalid">
+          User Id is required
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="date">Date</label>
+        <input type="date" id="date" formControlName="date" />
+      </div>
+
+      <div class="form-field">
+        <label for="name">Name</label>
+        <input type="text" id="name" formControlName="name" readonly />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for="nationality">Nationality</label>
+        <input type="text" id="nationality" formControlName="nationality" readonly />
+      </div>
+
+      <div class="form-field">
+        <label for="portId">Port Name *</label>
+        <select id="portId" formControlName="portId">
+          <option value="" disabled selected>Select Port Name</option>
+          <option *ngFor="let value of get_allportdata" [value]="value.id">{{ value.portName}}</option>
+        </select>
+         <div class="error-message" *ngIf="f['portId'].touched && f['portId'].invalid">
+          Port Name is required
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="phoneNumber">Phone Number</label>
+        <input type="text" id="phoneNumber" formControlName="phoneNumber" readonly />
+      </div>
+    </div>
+
+    <div class="form-row">
+
+      <div class="form-field" *ngIf="userDetails?.role?.role == 'Inspector'">
+        <label for="attachment">Attachment</label>
+        <input type="file" id="attachment" (change)="onFileSelected($event)" />
+        <div class="preview" *ngIf="previewUrl">
+          <!-- <img *ngIf="isImage" [src]="url +'/api/v1/'+ previewUrl" alt="Preview" /> -->
+          <div class="file-box">
+            📄
+            <a [href]="url +'/api/v1/'+ previewUrl" target="_blank">
+              {{ attachmentFilename || 'View Existing File' }}
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="form-field" *ngIf="userDetails?.role?.role === 'Storekeeper' || userDetails?.role?.role === 'Head Section' ">
+        <label for="attachment">Attachment</label>
+        <!-- <input type="file" id="attachment" (change)="onFileSelected($event)" /> -->
+         <div class="preview" *ngIf="!previewUrl">
+          <label>No Image Available!</label>
+         </div>
+        <div class="preview" *ngIf="previewUrl">
+          <img *ngIf="isImage" [src]="url +'/api/v1/'+ previewUrl" alt="Preview" style="width: 125px; height: 52px;"/>
+          <div class="file-box" *ngIf !="isImage" >
+            📄
+            <a [href]="url +'/api/v1/'+ previewUrl" target="_blank">
+              {{ attachmentFilename || 'View Existing File' }}
+            </a>
+          </div>
+           <div class="file-box" *ngIf="isImage" >
+            <a [href]="url +'/api/v1/'+ previewUrl" target="_blank">
+              {{ attachmentFilename || 'View Existing File' }}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="storeId">Store Name *</label>
+        <select id="storeId" formControlName="storeId">
+          <option value="" disabled selected>Select Store Name</option>
+          <option *ngFor="let value of get_allportdata" [value]="value.id">{{ value.portName}}</option>
+        </select>
+         <div class="error-message" *ngIf="f['storeId'].touched && f['storeId'].invalid">
+          Store Name is required
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom: 12px; margin-top: 12px;">Item Details</h3>
+       <div class="form-actions" *ngIf="!SaveButton_hide && userDetails?.role?.role == 'Inspector'" style="margin-bottom: 10px; margin-top: 0px;">
+      <button type="button" class="add-btn" (click)="addItem()">+ Add Item</button>
+    </div>
+    <div formArrayName="items" class="items-container">
+      <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="item-card">
+        <div class="form-row" *ngIf="userDetails?.role?.role !='Inspector'" style="margin-bottom: 12px; gap: 0px; align-items: anchor-center;">
+          <div class="form-field" style="width: 3%; display:flex; align-items:center; justify-content:flex-end;">
+            <input type="checkbox" id="allCheck" formControlName="allCheck" class="big-checkbox" />
+          </div>
+          <div class="form-row" *ngIf="userDetails?.role?.role !='Inspector'" style="width: 20%;">
+            <label>Mark this item for approval</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field" style="width: 20%;">
+            <label>Item Description</label>
+            <input type="text" formControlName="itemDescription" />
+          </div>
+
+          <div class="form-field" style="width: 15%;">
+            <label>Quantity</label>
+            <input type="number" formControlName="quantity" />
+          </div>
+
+          <div class="form-field" style="width: 19%;">
+            <label>Reason</label>
+            <select formControlName="reason" (change)="vissibleYesorNo($event, i)">
+              <option value="" disabled>Select Reason</option>
+              <option *ngFor="let value of get_reason" [value]="value.id">{{ value.reasonName }}</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="width: 19%;">
+            <label>Item Type</label>
+            <select formControlName="itemType">
+              <option value="" disabled>Select Item Type</option>
+              <option *ngFor="let value of get_itemtype" [value]="value.id">{{ value.itemType }}</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="width: 20%;">
+            <label>Item Attachment</label>
+            <input type="file" (change)="onItemFileSelected($event, i)" />
+             <div class="file-box" *ngIf="item.get('itemAttachments')?.value">
+            📄
+            <a [href]="url +'/api/v1/'+ (item.get('inspectorAttachmentUrl')?.value || '')" target="_blank">
+              {{item.get('inspectorAttachmentName')?.value  || 'View Existing File' }}
+            </a>
+          </div>
+          </div>
+        </div>
+
+        <div class="form-row"
+          *ngIf="item.get('destroydata')?.value === 'Move to main' && (userDetails.role.role=='Storekeeper' || userDetails.role.role=='Head Section')">
+
+          <div class="form-field" style="width: 23%;">
+            <label>Warehouse Type</label>
+            <select formControlName="warehouseTypeId" (change)="selectedwarehouse($event, i)">
+              <option value="" disabled>Select Warehouse</option>
+              <option *ngFor="let value of get_warehousedata" [value]="value.id">{{ value.warehousename }}</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="width: 23%;">
+            <label>Row Type</label>
+            <select formControlName="rowTypeId" (change)="selectedwarehouse_row($event, i)">
+              <option value="" disabled>Select Row</option>
+              <option *ngFor="let value of get_warehouserow[i]?.warehouseList || get_warehouserow[0]?.warehouseList  " [value]="value.id">{{ value.rowname }}</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="width: 23%;">
+            <label>Shelf Type</label>
+            <select formControlName="shelfTypeId" (change)="selectedwarehouse_shelf($event, i)">
+              <option value="" disabled>Select Shelf</option>
+              <option *ngFor="let value of get_warehouseshelfdata[i]?.wareShelfList || get_warehouseshelfdata[0]?.wareShelfList" [value]="value.id">{{ value.shelfname }}</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="width: 23%;">
+            <label>Section Type</label>
+            <select formControlName="sectionTypeId">
+              <option value="" disabled>Select Section</option>
+              <option *ngFor="let value of get_warehouse_section[i]?.wareSectionList || get_warehouse_section[0]?.wareSectionList" [value]="value.id">{{ value.sectionname }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row" *ngIf="userDetails.role.role=='Storekeeper' || userDetails.role.role=='Head Section'">
+          <div class="form-field" *ngIf="logId" style="width: 23%;">
+            <label>Item Reference Tag</label>
+            <input type="text" formControlName="itemRefTag" readonly style="background-color:#80808045;" />
+          </div>
+
+          <div class="form-field" style="width: 23%;"
+            *ngIf="(item.get('yesornolabel')?.value && item.get('destroydata')?.value !='Move to main')  && (userDetails.role.role=='Storekeeper' || userDetails.role.role=='Head Section')">
+            <label>{{ item.get('yesornolabel')?.value }}</label>
+            <select formControlName="handoverYesNo" (change)="yesornovaluechecked($event, i)">
+              <option value="" disabled>Select Yes/No</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="width: 23%;"
+            *ngIf="item.get('destroydata')?.value === 'Destroy' && (userDetails.role.role=='Storekeeper' || userDetails.role.role=='Head Section')">
+            <label>Vendor Type</label>
+            <select formControlName="vendorId">
+              <option value="" disabled>Select Vendor Type</option>
+              <option *ngFor="let value of get_vendortype" [value]="value.id">{{ value.vendorName }}</option>
+            </select>
+          </div>
+
+          <div class="form-field" style="width: 23%;"
+            *ngIf="item.get('checkedvalue_YesNo')?.value === true && item.get('destroydata')?.value !='Move to main' && (userDetails.role.role=='Storekeeper' || userDetails.role.role=='Head Section')">
+            <label>WMS Attachment</label>
+            <input type="file" (change)="onWWSItemFileSelected($event, i)" />
+             <div class="file-box" *ngIf="item.get('storekeeperAttachmentId')?.value">
+            📄
+            <a [href]="url +'/api/v1/'+ (item.get('storekeeperAttachmentUrl')?.value || '')" target="_blank">
+              {{item.get('storekeeperAttachmentName')?.value  || 'View Existing File' }}
+            </a>
+          </div>
+          </div>
+        </div>
+
+        <div *ngIf="i > 0 && userDetails?.role?.role == 'Inspector'" class="item-actions">
+          <button type="button" class="remove-btn" (click)="removeItem(i,item)" *ngIf="!SaveButton_hide">Remove Item</button>
+        </div>
+
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" *ngIf="!SaveButton_hide">Save</button>
+      <button type="button" class="cancel-btn" (click)="cancelbutton()">Cancel</button>
+    </div>
+  </form>
+</div>
